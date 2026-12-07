@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## 1.0.2 - 2026-12-07
+
+### Fixed
+
+- Heading block renders the level given as `h2`, `H2` or `2` (was always h1 for string levels).
+- Testimonial block reads the `author`/`role` keys from the block defaults (legacy `author_name`/`author_role` still work).
+- Button block table attributes no longer render escaped (`&quot;`); `align` stays escaped.
+- Link checker extracts the `video-thumb` block's `video_url`.
+- Accessibility heading hierarchy check accepts uppercase and integer levels.
+
+Full changelog: https://github.com/jeffersongoncalves/laravel-mail-editor/compare/1.0.1...1.0.2
+
 ## 1.0.1 - 2026-10-28
 
 Tests now load the package migrations with jeffersongoncalves/pest-plugin-database-migrations, in the order declared by the service provider, instead of copying the .php.stub files by hand. No runtime changes.
@@ -20,6 +32,7 @@ Block-based email templates for Laravel, extracted from [filament-mail-editor](h
 
 ```bash
 composer require jeffersongoncalves/laravel-mail-editor
+
 
 
 ```
