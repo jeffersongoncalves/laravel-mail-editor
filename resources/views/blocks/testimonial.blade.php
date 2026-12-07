@@ -1,7 +1,8 @@
 @php
     $quote = $props['quote'] ?? '';
-    $authorName = $props['author_name'] ?? '';
-    $authorRole = $props['author_role'] ?? '';
+    // The block defaults are `author` / `role`; `author_name` / `author_role` are kept for older templates.
+    $authorName = $props['author_name'] ?? $props['author'] ?? '';
+    $authorRole = $props['author_role'] ?? $props['role'] ?? '';
     $avatarSrc = $props['avatar_src'] ?? '';
     $accentColor = $props['accent_color'] ?? '#185FA5';
     $textColor = $props['text_color'] ?? '#555555';

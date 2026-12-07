@@ -45,7 +45,7 @@ class LinkChecker
                 'hero' => ['cta_url'],
                 'product-card' => ['cta_url'],
                 'image' => ['link', 'src'],
-                'video-thumb' => ['url', 'thumb_src'],
+                'video-thumb' => ['video_url', 'thumb_src'],
                 'header' => ['web_link', 'logo_src'],
                 'footer' => ['unsubscribe_url', 'web_version_url'],
                 'coupon' => ['cta_url'],

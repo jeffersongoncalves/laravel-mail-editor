@@ -169,7 +169,8 @@ class AccessibilityChecker
 
         foreach ($blocks as $block) {
             if (($block['type'] ?? '') === 'heading') {
-                $level = (int) str_replace('h', '', $block['props']['level'] ?? 'h2');
+                // Same normalization as the heading view: "h3", "H3" and 3 are all level 3.
+                $level = (int) ltrim(strtolower((string) ($block['props']['level'] ?? 'h2')), 'h');
                 $levels[] = $level;
             }
         }

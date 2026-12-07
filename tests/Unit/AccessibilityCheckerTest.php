@@ -89,6 +89,27 @@ it('flags skipped heading levels', function () {
     expect($headings['status'])->toBe('warning');
 });
 
+it('flags skipped heading levels written in uppercase or as integers', function (mixed $first, mixed $second) {
+    $results = $this->checker->check([
+        ['type' => 'heading', 'props' => ['text' => 'Title', 'level' => $first]],
+        ['type' => 'heading', 'props' => ['text' => 'Sub', 'level' => $second]],
+    ]);
+
+    expect(collect($results)->firstWhere('label', 'Heading Hierarchy')['status'])->toBe('warning');
+})->with([
+    'uppercase' => ['H1', 'H3'],
+    'integers' => [1, 3],
+]);
+
+it('does not flag sequential uppercase heading levels', function () {
+    $results = $this->checker->check([
+        ['type' => 'heading', 'props' => ['text' => 'Title', 'level' => 'H1']],
+        ['type' => 'heading', 'props' => ['text' => 'Sub', 'level' => 'H2']],
+    ]);
+
+    expect(collect($results)->firstWhere('label', 'Heading Hierarchy')['status'])->toBe('ok');
+});
+
 it('flags buttons without labels', function () {
     $blocks = [
         ['type' => 'button', 'props' => ['text' => '', 'url' => 'https://example.com']],

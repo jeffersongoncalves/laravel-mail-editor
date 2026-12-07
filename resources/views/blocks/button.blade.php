@@ -15,7 +15,7 @@
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;">
     <tr>
         <td style="padding:{{ $outerPadding }};text-align:{{ $align }};" align="{{ $align }}">
-            <table role="presentation" cellpadding="0" cellspacing="0" border="0" {{ $isFullWidth ? 'width="100%" style="width:100%;"' : 'style="margin:0 auto;" align="' . $align . '"' }}>
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" {!! $isFullWidth ? 'width="100%" style="width:100%;"' : 'style="margin:0 auto;" align="' . e($align) . '"' !!}>
                 <tr>
                     <td style="border-radius:{{ $borderRadius }}px;background-color:{{ $bgColor }};text-align:center;" align="center" bgcolor="{{ $bgColor }}">
                         <!--[if mso]>

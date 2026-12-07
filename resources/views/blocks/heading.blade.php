@@ -1,5 +1,6 @@
 @php
-    $level = $props['level'] ?? 2;
+    // Accepts both "h2" (the block default) and 2.
+    $level = (int) ltrim(strtolower((string) ($props['level'] ?? 2)), 'h');
     $text = $props['text'] ?? '';
     $color = $props['color'] ?? '#333333';
     $align = $props['align'] ?? 'left';
